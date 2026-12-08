@@ -42,7 +42,7 @@ JOB_SIGNALS = (signal.SIGINT, signal.SIGCHLD, signal.SIGTSTP,
                signal.SIGTTIN, signal.SIGTTOU)
 
 class Opsh:
-     """
+    """
     Classe principale du mini-shell OPSH.
 
     Elle gère :
@@ -84,7 +84,7 @@ class Opsh:
         signal.signal(signal.SIGCHLD, self.on_sigchld)
 
     def on_sigchld(self, signum, frame):
-         """
+        """
         Fonction appelée lorsqu'un processus fils se termine.
 
         Elle vérifie les jobs actifs et supprime ceux qui sont terminés.
@@ -126,7 +126,7 @@ class Opsh:
 
         # On cherche d'abord dans les variables du shell,
         # puis dans les variables d'environnement.
-         return self.vars.get(name, os.environ.get(name, ""))
+            return self.vars.get(name, os.environ.get(name, ""))
 
     def expand(self, line):
         """
@@ -340,7 +340,7 @@ class Opsh:
 
     @staticmethod
     def signal_job(job, sig):
-         """
+        """
         Envoie un signal à tous les processus d'un job.
         """
         try:
@@ -521,7 +521,7 @@ class Opsh:
         self.last_status = self.run_pipeline(commands, line)
 
     def run_pipeline(self, commands, text):
-         """
+        """
         Exécute une ou plusieurs commandes, avec ou sans pipe.
         """
         background = commands[-1][4]
